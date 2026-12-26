@@ -1,8 +1,8 @@
 # Counting additions in positive integer chains
 
-KΛRMA Research · Release v1.0.0 · MIT License
+KΛRMA Research · Release v1.0.1 · MIT License
 
-Starting with 1, append the sum or product of two earlier entries. The paper asks how few additions one chain can use while keeping its total length small. Read Sections 1–6 of MANUSCRIPT.md or typeset MANUSCRIPT.tex twice with pdfLaTeX. Section 7 explains how to read the certificates. The original formal development supplies the finite results below. We make no priority claim.
+Starting with 1, append the sum or product of two earlier entries. The paper asks how few additions one chain can use while keeping its total length small. Read Sections 1–6 of MANUSCRIPT.md or typeset MANUSCRIPT.tex twice with pdfLaTeX. Section 7 explains how to read the certificates. The original formal development supplies the finite results below.
 
 **Table 1. Original Lean 4.37.1 kernel checks (no Mathlib, zero axiom dependencies)**
 
