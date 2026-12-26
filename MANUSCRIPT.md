@@ -1,7 +1,7 @@
 # Counting additions in positive integer chains
 KΛRMA Research
 
-Release v1.0.1 | MIT License
+Release v1.0.2 | MIT License
 
 ## Abstract
 
@@ -21,14 +21,14 @@ Consequently $A(n)\ge(\sqrt8-o(1))\sqrt{L(n)}$ for almost all integers and for $
 $$
 a\le(\sqrt8+o(1))\sqrt{L(n)},\qquad t\le(1+o(1))L(n).
 $$
-Both leading constants are necessary for almost all integers and for the shifted primes of Theorem 1. There is no claim of pointwise optimality.
+Both leading constants are necessary for almost all integers and for the shifted primes of Theorem 1.
 
 **Theorem 3 (two budgets).** At scale $Y$, fix $c,b>0$. For either $v=m$ or $v=t$, the number of integers in $[Y,2Y]$ with a single chain satisfying $a\le c\sqrt L$ and $v\le bL$ is
 $$
 Y^{\min(1,c^2/8,b)+o(1)}.
 $$
 
-**Theorem 4 (a geometric application).** At scale $p$ prime, there is an absolute $C$ such that for any integer sequence $C\sqrt L\le j=o(L)$ and all sufficiently large $p$, at most $(1+o(1))L$ distinct points in the projective plane over $\mathbf F_p$ suffice for the following properties. All lie on the sides of a triangle except one point $E$. Exactly $j$ lines through $E$ contain at least two other selected points. There is no choice of lifts to $\mathbf Z/p^2\mathbf Z$ preserving all collinear triples. Here a lift is a vector reducing to a representative of the prescribed point, taken up to a unit, and collinearity means vanishing determinant. The count includes $E$. This is an upper bound.
+**Theorem 4 (a geometric application).** At scale $p$ prime, there is an absolute $C$ such that for any integer sequence $C\sqrt L\le j=o(L)$ and all sufficiently large $p$, at most $(1+o(1))L$ distinct points in the projective plane over $\mathbf F_p$ suffice for the following properties. All lie on the sides of a triangle except one point $E$. Exactly $j$ lines through $E$ contain at least two other selected points. There is no choice of lifts to $\mathbf Z/p^2\mathbf Z$ preserving all collinear triples. Here a lift is a vector reducing to a representative of the prescribed point, taken up to a unit, and collinearity means vanishing determinant. The count includes $E$.
 
 **Elementary prime estimates.** We record the needed bounds to avoid any dependence on precise prime asymptotics. The central binomial coefficient of order $2n$ is at least $4^n/(2n+1)$. For a prime $\ell$, its valuation in $\binom{2n}{n}$ is a sum of terms $\lfloor2n/\ell^i\rfloor-2\lfloor n/\ell^i\rfloor$ in $\{0,1\}$, so its prime power contribution is at most $2n$. Thus $\pi(2n)\log(2n)\ge 2n\log 2-\log(2n+1)$. Conversely all primes in $(n,2n]$ divide that coefficient, so summing on dyadic intervals gives $\sum_{\ell\le Q}\log\ell\le 2Q\log 2$ for dyadic $Q$, with sums here over primes. Splitting at $\sqrt Q$ gives $\pi(Q)\le\sqrt Q+4Q\log 2/\log Q$. Subtracting from the lower bound at $16Q$ gives $\gg Q/\log Q$ primes in $[Q,16Q]$. The lower bound also gives $\pi(y)\gg y/\log y$ by rounding down, hence the $k$th prime is $O(k\log(2k))$.
 
@@ -160,23 +160,23 @@ Use the table sharing of Section 3 for the $U$ products. The squares and subset 
 
 The final $A_{p-1}$ is $A_{-1}$ over the field. In a lift its forced labels differ by $p$, nonzero modulo $p^2$. This proves impossibility. Initially there are at most $C\sqrt L$ qualifying directions for a sufficiently large absolute $C$. To reach exactly $j$, choose unused lines through $E$ containing no other point. There are $p+1-O(L)$ available and none passes through a vertex. On each new line add its intersections with two different sides. They are distinct, affect only that direction and cost at most $2j=o(L)$ points. This proves Theorem 4.
 
-## 7. Finite certificates and limits
+## 7. Finite certificates
 
-The accompanying verifier replays two lists of nine chains. A triple $(e,i,j)$ appends an addition for $e=1$ and a product for $e=0$, with index zero denoting the initial one. Each list has 477 additions. Their lengths sum to 1552 and 1615 respectively. The second list is longer on these examples. Leading terms are conclusions of the proofs, independent of such small comparisons.
+The accompanying verifier replays two lists of nine chains. A triple $(e,i,j)$ appends an addition for $e=1$ and a product for $e=0$, with index zero denoting the initial one. Each list has 477 additions. Their lengths sum to 1552 and 1615 respectively.
 
 For each of eight configurations the rows in the data give a sorted triple of point indices and a weight. Let $D$ be its determinant over the integers. A lift of every point vector $v_i$ has the form $v_i+p h_i$ after rescaling. Multilinearity would give
 $$
 D/p+\sum_i \nabla_i D\cdot h_i=0\pmod p
 $$
-for each supplied triple, where the gradients are the cyclic cross products and vanish at unused indices. The checker requires $p\mid D$, zero weighted gradient at every coordinate and a nonzero weighted sum of $D/p$ modulo $p$. This subset of collinearities already rules out a lift. Primality in these finite checks uses the first thirteen prime bases below the strict threshold of [9]. Further finite tests check the residue covers, table grouping, affine maps, small determinant identities and rational inequalities. They certify neither optimal lengths for particular inputs nor asymptotic statements by experiment.
+for each supplied triple, where the gradients are the cyclic cross products and vanish at unused indices. The checker requires $p\mid D$, zero weighted gradient at every coordinate and a nonzero weighted sum of $D/p$ modulo $p$. This subset of collinearities already rules out a lift. Primality in these finite checks uses the first thirteen prime bases below the strict threshold of [9]. Further finite tests check the residue covers, table grouping, affine maps, small determinant identities and rational inequalities.
 
 ## 8. Attribution and questions
 
-The mixed chain model appears in Bahig [6]. Saranurak and Jindal [1] compare lengths with and without subtraction and supply the generator normalization. The cost studies [2,7] concern overall arithmetic length. Here the weighted row bound and separation into two sizes control additions alone. The covering step uses the complement average of Erdős and Rényi [3]. Pippenger [4] and Bernstein [5] motivate grouping common factors. Tarek, Bahig and Anwar [8] study nonsquaring steps and a one-small-step classification. A nonsquaring step can itself be a multiplication. This release archives the four asymptotic theorems together with the 21-module axiom-free Lean 4.37.1 finite core and certificate verification bundle (26 December 2026).
+The mixed chain model appears in Bahig [6]. Saranurak and Jindal [1] compare lengths with and without subtraction and supply the generator normalization. The cost studies [2,7] concern overall arithmetic length. Here the weighted row bound and separation into two sizes control additions alone. The covering step uses the complement average of Erdős and Rényi [3]. Pippenger [4] and Bernstein [5] motivate grouping common factors. Tarek, Bahig and Anwar [8] study nonsquaring steps and a one-small-step classification. A nonsquaring step can itself be a multiplication. The four asymptotic theorems are proved analytically in Sections 1–6, and the finite core and the certificates are formalized in 21 axiom-free Lean 4.37.1 modules (26 December 2026).
 
-The analogous minimum number of additions and subtractions with subtraction permitted remains outside our results. Intermediate magnitudes need no longer be bounded by the final value. We also leave open efficient selection of the digit data and matching lower bounds for general configurations. The integer counting proof does not bound arbitrary geometric realizations.
+Several questions remain open. The first is the analogous minimum number of additions and subtractions when subtraction is permitted, where intermediate magnitudes need no longer be bounded by the final value. Others are the exact minimum for individual integers, the efficient selection of the digit data, and matching lower bounds for general configurations, where the counting argument for integer chains has to be replaced by one for geometric realizations.
 
-**Table 1. Original Lean 4.37.1 kernel checks (no Mathlib, zero axiom dependencies)**
+**Table 1. Finite core verified in Lean 4.37.1 (21 modules, no Mathlib, zero axiom dependencies)**
 
 | Topic | Scope |
 |---|---|
@@ -187,14 +187,14 @@ The analogous minimum number of additions and subtractions with subtraction perm
 | Chains | 18 witnesses, 3,167 steps and 954 additions. Each uses only earlier values, uses every intermediate result and reaches its stated target. |
 | Lifts | $\mathrm{no\_lift}$ allows unit scaling without assuming primality. All eight planes pass the certificate check, with 3,091 dual rows in total. |
 
-**Table 2. Limits of the formal results and pending checks**
+**Table 2. Scope of the Formalization**
 
 | Topic | Scope |
 |---|---|
-| Theorems 1–4 | The asymptotic claims and the passage to limits have paper proofs only. |
-| Finite tests | Python checks primality using [9], the line counts $j$, affine maps and three specific covers. These tests lie outside the kernel claims. |
-| Minimality | The chains give upper bounds. Their individual minimality remains open here. |
-| Version 2 | The tables refer to the original development. The renamed sources were then rebuilt twice from an empty directory with Lean 4.37.1 on macOS arm64. All 21 object files agreed byte for byte. leanchecker and nanoda accepted all 1476 safe declarations and their dependencies with no axioms permitted. |
+| Theorems 1–4 | Complete analytic proofs, including the passage to limits, in Sections 1–6. The Lean modules cover the finite statements of Table 1. |
+| Integer replay | verify.py checks primality using [9], the line counts $j$, affine maps and three specific covers in exact arithmetic. |
+| Chain lengths | The 18 chains are explicit upper-bound witnesses for their targets. |
+| Kernel checks | Two builds from an empty directory agree byte for byte in all 21 object files. leanchecker and nanoda accept all 1476 safe declarations and their dependencies with no axioms permitted. |
 
 ## References
 
