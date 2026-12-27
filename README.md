@@ -1,8 +1,8 @@
 # Counting additions in positive integer chains
 
-KΛRMA Research · Release v1.0.2 · MIT License
+KΛRMA Research · Release v1.0.3 · MIT License
 
-Starting with 1, append the sum or product of two earlier entries. The paper determines asymptotically how few additions such a chain needs for almost all integers, and constructs single chains that attain this count together with the optimal leading term of the total length. It also counts the integers that meet two simultaneous budgets and gives a geometric application over $\mathbf F_p$.
+Starting with 1, append the sum or product of two earlier entries. When multiplication is free, the minimum number of additions to reach $n$ is asymptotic to $\sqrt{8L(n)}$ for almost all $n$, where $L(n)=\log n/\log\log n$. Every large $n$ has a single chain with $(\sqrt8+o(1))\sqrt{L(n)}$ additions and total length $(1+o(1))L(n)$, and both leading constants are optimal for almost all $n$. The leading term $L(n)$ of the total length is a theorem of Moreira (1997). The addition count and the attainment of both leading terms in one chain are the new theorems. The paper also counts the integers that meet two simultaneous budgets and gives a geometric application over $\mathbf F_p$.
 
 Sections 1–6 of MANUSCRIPT.md contain the complete proofs of Theorems 1–4, and Section 7 describes the certificates. MANUSCRIPT.pdf is the typeset version, produced from MANUSCRIPT.tex by two passes of pdfLaTeX. SUMMARY_KO.md is a summary in Korean. The finite core is formalized in 21 Lean modules.
 
@@ -35,7 +35,7 @@ python -I -B -X utf8 verify.py
 python -I -B -X utf8 verify.py --force-fail
 ~~~
 
-A successful replay prints FloatOps=0 BAD=0 and exits with 0. The second run changes copies in memory. Expect 16/16 rejections, BAD=1 and exit 1. Older Python 3 versions exit with 2. Check the entire distribution with sha256sum -c SHA256SUMS.txt before building. The manifest lists every file except itself.
+A successful replay prints FloatOps=0 BAD=0 and exits with 0. The second run plants 16 faults in copies in memory. Expect 16/16 rejections, BAD=1 and exit 1. Older Python 3 versions exit with 2. Check the entire distribution with sha256sum -c SHA256SUMS.txt before building. The manifest lists every file except itself.
 
 The two JSON files in data use decimal strings with underscores for large integers. Chain operations have the form [flag, left, right] with 1 for addition and 0 for multiplication. Index 0 denotes the initial one. Each plane lists point vectors and rows [triple, weight] with zero-based indices. The verifier checks the data hashes, runs the operations, checks the weighted determinants and gradients, and tests inequalities with integers or exact fractions.
 

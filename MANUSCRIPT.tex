@@ -13,13 +13,13 @@
 \allowdisplaybreaks
 \title{Counting additions in positive integer chains}
 \author{KΛRMA Research}
-\date{Release v1.0.2 \quad MIT License}
+\date{Release v1.0.3 \quad MIT License}
 \begin{document}
 \maketitle
 
 \section*{Abstract}
 
-How many additions are needed to write an integer if multiplication is free? Put $L(x)=\log x/\log\log x$. For almost all $n$ the answer is asymptotic to $\sqrt{8L(n)}$. A single chain attains the corresponding upper bound and the optimal leading bound $L(n)$ for total length. We count the integers meeting two simultaneous budgets in a dyadic interval. The proof separates small and large generators in a counting argument, then shares products across digits in a construction. An affine version yields point configurations on a triangle with one exterior point whose collinearities cannot lift modulo the square of the characteristic.
+Put $L(x)=\log x/\log\log x$. When multiplication is free, the minimum number of additions to reach $n$ is asymptotic to $\sqrt{8L(n)}$ for almost all $n$. For every large $n$ a single chain attains this count as an upper bound together with the leading term $L(n)$ of the total length, which Moreira [2] proved optimal for almost all $n$. We count the integers meeting two simultaneous budgets in a dyadic interval. The proof separates small and large generators in a counting argument, then shares products across digits in a construction. An affine version yields point configurations on a triangle with one exterior point whose collinearities cannot lift modulo the square of the characteristic.
 
 \section*{1. Statements and conventions}
 
@@ -182,11 +182,11 @@ For each of eight configurations the rows in the data give a sorted triple of po
 \[
 D/p+\sum_i \nabla_i D\cdot h_i=0\pmod p
 \]
-for each supplied triple, where the gradients are the cyclic cross products and vanish at unused indices. The checker requires $p\mid D$, zero weighted gradient at every coordinate and a nonzero weighted sum of $D/p$ modulo $p$. This subset of collinearities already rules out a lift. Primality in these finite checks uses the first thirteen prime bases below the strict threshold of [9]. Further finite tests check the residue covers, table grouping, affine maps, small determinant identities and rational inequalities.
+for each supplied triple, where the gradients are the cyclic cross products and vanish at unused indices. The checker requires $p\mid D$, zero weighted gradient at every coordinate and a nonzero weighted sum of $D/p$ modulo $p$. This subset of collinearities already rules out a lift. Primality in these finite checks uses the first thirteen prime bases below the strict threshold of [9]. Further finite tests check the residue covers, table grouping, affine maps, small determinant identities and rational inequalities. The option \texttt{-{}-force-fail} plants 16 faults in copies of the data, and the verifier rejects all 16.
 
 \section*{8. Attribution and questions}
 
-The mixed chain model appears in Bahig [6]. Saranurak and Jindal [1] compare lengths with and without subtraction and supply the generator normalization. The cost studies [2,7] concern overall arithmetic length. Here the weighted row bound and separation into two sizes control additions alone. The covering step uses the complement average of Erdős and Rényi [3]. Pippenger [4] and Bernstein [5] motivate grouping common factors. Tarek, Bahig and Anwar [8] study nonsquaring steps and a one-small-step classification. A nonsquaring step can itself be a multiplication. The four asymptotic theorems are proved analytically in Sections 1–6, and the finite core and the certificates are formalized in 21 axiom-free Lean 4.37.1 modules (26 December 2026).
+The mixed chain model appears in Bahig [6]. Saranurak and Jindal [1] compare lengths with and without subtraction and supply the generator normalization. For total length with operation sets such as $\{+,-,\cdot\}$, Moreira [2] proved in 1997 that $(1+o(1))L(n)$ operations are necessary for almost all $n$ and sufficient for all large $n$, improving de Melo and Svaiter [7]. The new theorems concern additions. The weighted row bound and the separation into two sizes determine the addition count for almost all $n$, and Theorem 2 attains the leading terms of the addition count and of the total length in one chain. The covering step uses the complement average of Erdős and Rényi [3]. Pippenger [4] and Bernstein [5] motivate grouping common factors. Tarek, Bahig and Anwar [8] study nonsquaring steps and a one-small-step classification. A nonsquaring step can itself be a multiplication. Rivest and Van de Wiele [10] proved by counting that for every $n>1$ some polynomial of degree $n$ with 0-1 coefficients needs at least order $(n/\log n)^{1/2}$ additions and subtractions over $\mathbf Z[x]$. Saranurak and Jindal [1, Theorems 11 and 14] show that $2^{2^n}-1$ needs more than three additions for infinitely many $n$. The four asymptotic theorems are proved analytically in Sections 1–6, and the finite core and the certificates are formalized in 21 axiom-free Lean 4.37.1 modules (26 December 2026).
 
 Several questions remain open. The first is the analogous minimum number of additions and subtractions when subtraction is permitted, where intermediate magnitudes need no longer be bounded by the final value. Others are the exact minimum for individual integers, the efficient selection of the digit data, and matching lower bounds for general configurations, where the counting argument for integer chains has to be replaced by one for geometric realizations.
 
@@ -235,4 +235,6 @@ Several questions remain open. The first is the analogous minimum number of addi
 \noindent [8] S. Tarek, H. M. Bahig and M. Anwar. Addition-multiplication chains with one small step. AIMS Mathematics 11 (2026), 16235–16263. DOI 10.3934/Math.2026667.
 
 \noindent [9] J. Sorenson and J. Webster. Strong pseudoprimes to twelve prime bases. Preprint arXiv 1509.00864, Theorem 1.1.
+
+\noindent [10] R. L. Rivest and J.-P. Van de Wiele. An $\Omega((n/\lg n)^{1/2})$ lower bound on the number of additions necessary to compute 0-1 polynomials over the ring of integer polynomials. Information Processing Letters 8 (1979), 178–180. DOI 10.1016/0020-0190(79)90018-8.
 \end{document}
