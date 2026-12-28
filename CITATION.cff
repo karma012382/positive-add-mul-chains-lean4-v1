@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or proofs, please cite it as below."
+type: software
+title: "Counting additions in positive integer chains (Manuscript + Axiom-Free Lean 4 Finite Core, 21 Modules)"
+version: "1.0.3"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25658361"
+url: "https://github.com/karma012382/positive-add-mul-chains-lean4-v1"
+license: MIT
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    email: "KARMA082@proton.me"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
