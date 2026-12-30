@@ -58,3 +58,7 @@ done < modules.txt
 The build takes about two minutes and prints no messages. Lean reports a missing proof as a warning, so check the messages as well as the exit code.
 
 To inspect the proofs, start with fact7_row_bound in Rows, prodP_le_cb in Count, er_double_count in Cover, pippenger_MU and pair_F_bound in Pair, and no_lift in Lift. Chains and Plane0 through Plane7 instantiate the tests. The command #print axioms displays the axiom dependencies of any of these theorems.
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
