@@ -4,7 +4,7 @@ KΛRMA Research · Release v1.0.3 · MIT License
 
 Starting with 1, append the sum or product of two earlier entries. When multiplication is free, the minimum number of additions to reach $n$ is asymptotic to $\sqrt{8L(n)}$ for almost all $n$, where $L(n)=\log n/\log\log n$. Every large $n$ has a single chain with $(\sqrt8+o(1))\sqrt{L(n)}$ additions and total length $(1+o(1))L(n)$, and both leading constants are optimal for almost all $n$. The leading term $L(n)$ of the total length is a theorem of Moreira (1997). The addition count and the attainment of both leading terms in one chain are the new theorems. The paper also counts the integers that meet two simultaneous budgets and gives a geometric application over $\mathbf F_p$.
 
-Sections 1–6 of MANUSCRIPT.md contain the complete proofs of Theorems 1–4, and Section 7 describes the certificates. MANUSCRIPT.pdf is the typeset version, produced from MANUSCRIPT.tex by two passes of pdfLaTeX. SUMMARY_KO.md is a summary in Korean. The finite core is formalized in 21 Lean modules.
+Sections 1–6 of MANUSCRIPT.md contain the complete proofs of Theorems 1–4, and Section 7 describes the certificates. MANUSCRIPT.pdf is the typeset version, produced from MANUSCRIPT.tex by two passes of pdfLaTeX. The finite core is formalized in 21 Lean modules.
 
 **Table 1. Finite core verified in Lean 4.37.1 (21 modules, no Mathlib, zero axiom dependencies)**
 
@@ -24,7 +24,7 @@ Sections 1–6 of MANUSCRIPT.md contain the complete proofs of Theorems 1–4, a
 | Theorems 1–4 | Complete analytic proofs, including the passage to limits, in Sections 1–6. The Lean modules cover the finite statements of Table 1. |
 | Integer replay | verify.py checks primality using [9], the line counts $j$, affine maps and three specific covers in exact arithmetic. |
 | Chain lengths | The 18 chains are explicit upper-bound witnesses for their targets. |
-| Kernel checks | Two builds from an empty directory agree byte for byte in all 21 object files. leanchecker and nanoda accept all 1476 safe declarations and their dependencies with no axioms permitted. |
+| Kernel checks | leanchecker and nanoda accept all 1476 safe declarations and their dependencies with no axioms permitted. |
 
 ## Check the data
 
